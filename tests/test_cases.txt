@@ -1,0 +1,53 @@
+================================
+SMART CITY DELIVERY SYSTEM
+TEST CASES
+================================
+
+Member 1: Dijkstra
+------------------
+Test Case 1:
+Input:
+Expected Output:
+Actual Output:
+
+Test Case 2:
+Input:
+Expected Output:
+Actual Output:
+
+Test Case 3:
+Input:
+Expected Output:
+Actual Output:
+
+
+Member 2: Floyd-Warshall
+-----------------------
+Test Case 1:
+Input:
+Expected Output:
+Actual Output:
+
+
+Member 3: MST
+-------------
+Test Case 1:
+Input:
+Expected Output:
+Actual Output:
+
+
+Member 4: Task Scheduling
+------------------------
+Test Case 1:
+Input:
+Expected Output:
+Actual Output:
+
+
+Member 5: Knapsack
+------------------
+Test Case 1:
+Input:
+Expected Output:
+Actual Output:
