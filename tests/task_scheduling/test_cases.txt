@@ -1,0 +1,472 @@
+# Smart City Delivery System
+Module: Task Scheduling
+Algorithm: Kahn's Topological Sort
+Language: C++11
+
+## Testing Summary
+
+Total test cases: 20
+Passed: 20
+Failed: 0
+Success rate: 100%
+
+Testing was performed independently using automated PowerShell scripts.
+
+========================================
+TEST 01 — Official Valid Graph
+========================================
+Purpose: Verify correct topological ordering.
+
+Input:
+```text
+5 5
+Confirm Pack Prepare Load Deliver
+Confirm Pack
+Confirm Prepare
+Pack Load
+Prepare Load
+Load Deliver
+```
+
+Expected output:
+```text
+Valid execution order:
+Confirm -> Pack -> Prepare -> Load -> Deliver
+```
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 02 — Official Cyclic Graph
+========================================
+Purpose: Verify cycle detection.
+
+Input:
+```text
+3 3
+Pack Load Deliver
+Pack Load
+Load Deliver
+Deliver Pack
+```
+
+Expected output:
+```text
+Cycle detected.
+No valid execution order exists.
+```
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 03 — No Dependencies
+========================================
+Purpose: Verify independent tasks.
+
+Input:
+```text
+4 0
+A B C D
+```
+
+Expected output:
+```text
+Valid execution order:
+A -> B -> C -> D
+```
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 04 — Single Task
+========================================
+Purpose: Test the minimum supported graph size.
+
+Input:
+```text
+1 0
+Confirm
+```
+
+Expected output:
+```text
+Valid execution order:
+Confirm
+```
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 05 — Partial Cycle
+========================================
+Purpose: Detect a cycle even when some tasks can be executed.
+
+Input:
+```text
+4 3
+A B C D
+A B
+C D
+D C
+```
+
+Expected output:
+```text
+Cycle detected.
+No valid execution order exists.
+```
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 06 — Original Delivery Scenario
+========================================
+Purpose: Verify multiple prerequisites and branching dependencies.
+
+Input:
+```text
+6 6
+Deliver Pack ReceiveOrder CheckStock AssignDriver PrintLabel
+ReceiveOrder Pack
+CheckStock Pack
+Pack AssignDriver
+Pack PrintLabel
+AssignDriver Deliver
+PrintLabel Deliver
+```
+
+Expected output:
+```text
+Valid execution order:
+ReceiveOrder -> CheckStock -> Pack -> AssignDriver -> PrintLabel -> Deliver
+```
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 07 — Negative Number of Tasks
+========================================
+Purpose: Reject an invalid task count.
+
+Input:
+```text
+-3 2
+```
+
+Expected output: Invalid input.
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 08 — Negative Dependencies
+========================================
+Purpose: Reject an invalid dependency count.
+
+Input:
+```text
+3 -2
+```
+
+Expected output: Invalid input.
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 09 — Non-Numeric Input
+========================================
+Purpose: Reject non-numeric graph dimensions.
+
+Input:
+```text
+hello 3
+```
+
+Expected output: Invalid input.
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 10 — Duplicate Task Names
+========================================
+Purpose: Ensure task names are unique.
+
+Input:
+```text
+3 0
+Pack Load Pack
+```
+
+Expected output: Duplicate task name.
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 11 — Unknown Task Name
+========================================
+Purpose: Reject dependencies referencing undefined tasks.
+
+Input:
+```text
+3 1
+Pack Load Deliver
+Pack Cancel
+```
+
+Expected output: Invalid task name.
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 12 — Self-Dependency
+========================================
+Purpose: Detect a cycle involving a single task.
+
+Input:
+```text
+1 1
+Pack
+Pack Pack
+```
+
+Expected output:
+```text
+Cycle detected.
+No valid execution order exists.
+```
+
+Actual result: Matches expected output.
+Status: PASS
+
+========================================
+TEST 13 — Non-Numeric Input Recovery
+========================================
+Purpose: Verify recovery after a failed numeric input operation.
+
+First execution:
+```text
+hello 3
+```
+
+Second execution:
+```text
+3 2
+Pack Load Deliver
+Pack Load
+Load Deliver
+```
+
+Expected first result: Invalid input.
+
+Expected second result:
+```text
+Valid execution order:
+Pack -> Load -> Deliver
+```
+
+Actual results: Match expected outputs.
+Status: PASS
+
+========================================
+TEST 14 — Negative Input Recovery
+========================================
+Purpose: Verify that invalid dimensions do not prevent another execution.
+
+First execution:
+```text
+-3 2
+```
+
+Second execution:
+```text
+1 0
+Pack
+```
+
+Expected first result: Invalid input.
+
+Expected second result:
+```text
+Valid execution order:
+Pack
+```
+
+Actual results: Match expected outputs.
+Status: PASS
+
+========================================
+TEST 15 — Discard Extra Invalid Input
+========================================
+Purpose: Verify that remaining invalid characters on the current line are discarded.
+
+First execution:
+```text
+hello 3 random text
+```
+
+Second execution:
+```text
+2 1
+Pack Load
+Pack Load
+```
+
+Expected first result: Invalid input.
+
+Expected second result:
+```text
+Valid execution order:
+Pack -> Load
+```
+
+Actual results: Match expected outputs.
+Status: PASS
+
+========================================
+TEST 16 — Valid Graph Followed by Cycle
+========================================
+Purpose: Verify that consecutive executions use independent graph data.
+
+First execution:
+```text
+3 2
+Pack Load Deliver
+Pack Load
+Load Deliver
+```
+
+Second execution:
+```text
+3 3
+Pack Load Deliver
+Pack Load
+Load Deliver
+Deliver Pack
+```
+
+Expected first result:
+```text
+Valid execution order:
+Pack -> Load -> Deliver
+```
+
+Expected second result:
+```text
+Cycle detected.
+No valid execution order exists.
+```
+
+Actual results: Match expected outputs.
+Status: PASS
+
+========================================
+TEST 17 — Duplicate Name Recovery
+========================================
+Purpose: Verify recovery after duplicate task names.
+
+First execution:
+```text
+4 0
+Pack Pack Load Deliver
+```
+
+Second execution:
+```text
+2 1
+Pack Load
+Pack Load
+```
+
+Expected first result: Duplicate task name.
+
+Expected second result:
+```text
+Valid execution order:
+Pack -> Load
+```
+
+Actual results: Match expected outputs.
+Status: PASS
+
+========================================
+TEST 18 — Missing Task Names
+========================================
+Purpose: Detect incomplete task input when the input stream ends.
+
+Input:
+```text
+3 0
+Pack Load
+```
+
+Expected output: Invalid input.
+
+Actual result: Error detected during task-name input.
+Status: PASS
+
+========================================
+TEST 19 — Incomplete Dependency
+========================================
+Purpose: Detect an incomplete dependency when the input stream ends.
+
+Input:
+```text
+2 1
+Pack Load
+Pack
+```
+
+Expected output: Invalid input.
+
+Actual result: Error detected during dependency input.
+Status: PASS
+
+========================================
+TEST 20 — Unknown Task Recovery
+========================================
+Purpose: Verify recovery after an invalid dependency containing extra text.
+
+First execution:
+```text
+3 1
+Pack Load Deliver
+Pack Cancel extra text
+```
+
+Second execution:
+```text
+2 1
+Pack Load
+Pack Load
+```
+
+Expected first result: Invalid task name.
+
+Expected second result:
+```text
+Valid execution order:
+Pack -> Load
+```
+
+Actual results: Match expected outputs.
+Status: PASS
+
+========================================
+FINAL TESTING CONCLUSION
+========================================
+
+All 20 planned independent tests passed.
+
+The module successfully handles valid directed acyclic graphs, cyclic graphs, independent tasks, single-task graphs, invalid input and repeated execution under the tested recovery scenarios.
+
+Integration testing with the complete application remains pending.
