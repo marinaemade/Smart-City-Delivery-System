@@ -32,6 +32,30 @@ Actual Output:
 Member 3: MST
 -------------
 Test Case 1:
+Input: 4 5
+W A B C
+W A 4
+W B 2
+A B 1
+A C 5
+B C 3
+Expected Output: Selected MST edges:
+A - B : 1
+W - B : 2
+B - C : 3
+Total installation cost: 6
+Actual Output: selected MST edges:
+A- B: 1
+W- B: 2
+B- C: 3
+total cost: 6
+
+Test Case 2:
+Input:
+Expected Output:
+Actual Output:
+
+Test Case 3:
 Input:
 Expected Output:
 Actual Output:
