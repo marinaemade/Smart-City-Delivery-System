@@ -38,8 +38,8 @@ Steps:
 3.	Every location belongs to separate set
 4.	Try edges using smallest weight first
 5.	Find function used to check 2 locations belonging to different sets
--	If belong to different sets then use union function to combine sets and add edge to min spanning tree
--	If belong to same set won’t add it to min spanning tree as it will create cycle
+  -	If belong to different sets then use union function to combine sets and add edge to min spanning tree
+  -	If belong to same set won’t add it to min spanning tree as it will create cycle
 6.	It stops when # of selected edges = v-1 and calculates total cost
 If # of selected edges not equal v-1 then network is disconnected and no min spanning tree
 
