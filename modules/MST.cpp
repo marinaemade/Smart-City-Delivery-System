@@ -141,9 +141,3 @@ void minSpanTree(){
     }
     cout<<"total cost: "<<totalcost;
 }
-
-int main() {
-    minSpanTree();
-
-    return 0;
-}
