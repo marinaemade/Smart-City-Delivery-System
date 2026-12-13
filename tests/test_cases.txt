@@ -44,21 +44,27 @@ A - B : 1
 W - B : 2
 B - C : 3
 Total installation cost: 6
-Actual Output: selected MST edges:
+Actual Output: selected mst edges:
 A- B: 1
 W- B: 2
 B- C: 3
 total cost: 6
 
 Test Case 2:
-Input:
-Expected Output:
-Actual Output:
+Input: 4 2
+W A B C
+W A 2
+B C 3
+Expected Output: spanning tree does not exist and network is disconnected
+Actual Output: spanning tree does not exist and network is disconnected
 
-Test Case 3:
-Input:
-Expected Output:
-Actual Output:
+Test Case 3: "edge case"
+Input: 1 0
+cairo 
+Expected Output: selected mst edges:
+total cost: 0
+Actual Output: selected mst edges:
+total cost: 0
 
 
 Member 4: Task Scheduling
