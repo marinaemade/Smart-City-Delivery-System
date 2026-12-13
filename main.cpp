@@ -25,7 +25,7 @@ int main() {
                 // Call Floyd-Warshall
                 break;
             case 3:
-                // Call MST
+                 minSpanTree();
                 break;
             case 4:
                 // Call Task Scheduling
