@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
-#include "MST.h"
+#include "../include/MST.h"
 
 using namespace std;
 
