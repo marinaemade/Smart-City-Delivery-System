@@ -122,3 +122,29 @@ Actual Output:
 Selected orders: B D
 Total weight: 7
 Maximum profit: 90
+--- Test 4 (Edge case: no orders) ---
+Input:
+0 5
+Expected Output:
+Selected orders: None
+Total weight: 0
+Maximum profit: 0
+Actual Output:
+Selected orders: None
+Total weight: 0
+Maximum profit: 0
+
+--- Test 5 (Edge case: all orders fit exactly) ---
+Input:
+3 6
+A 2 3
+B 2 3
+C 2 3
+Expected Output:
+Selected orders: A B C
+Total weight: 6
+Maximum profit: 9
+Actual Output:
+Selected orders: A B C
+Total weight: 6
+Maximum profit: 9
