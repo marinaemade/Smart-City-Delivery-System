@@ -77,7 +77,48 @@ Actual Output:
 
 Member 5: Knapsack
 ------------------
-Test Case 1:
+=== Module 6: Vehicle Loading (0/1 Knapsack) ===
+--- Test 1 ---
 Input:
+3 5
+A 3 5
+B 2 3
+C 4 7
 Expected Output:
+Selected orders: A B
+Total weight: 5
+Maximum profit: 8
 Actual Output:
+Selected orders: A B
+Total weight: 5
+Maximum profit: 8
+
+--- Test 2 (Edge case: no order fits) ---
+Input:
+2 2
+A 3 9
+B 4 10
+Expected Output:
+Selected orders: None
+Total weight: 0
+Maximum profit: 0
+Actual Output:
+Selected orders: None
+Total weight: 0
+Maximum profit: 0
+
+--- Test 3 ---
+Input:
+4 10
+A 5 10
+B 4 40
+C 6 30
+D 3 50
+Expected Output:
+Selected orders: B D
+Total weight: 7
+Maximum profit: 90
+Actual Output:
+Selected orders: B D
+Total weight: 7
+Maximum profit: 90
