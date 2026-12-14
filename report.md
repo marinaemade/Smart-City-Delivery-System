@@ -59,7 +59,7 @@ It is good for this problem because it chooses connections based on costs and us
 | # | Type | Input | Expected Output | Actual Output |
 |---|------|-------|-----------------|---------------|
 | 1 | Test 1 (Connected graph) | cities=4, links=5; W A B C; W A 4; W B 2; A B 1; A C 5; B C 3 | Selected: A-B (1), W-B (2), B-C (3); Total cost: 6 | Selected: A-B (1), W-B (2), B-C (3); Total cost: 6 |
-| 2 | Test 2 (Edge case – disconnected graph) | cities=4, links=2; W A B C; W A 2; B C 3 | Spanning tree does not exist and network is disconnected | Spanning tree does not exist and network is disconnected |
+| 2 | Test 2 (disconnected graph) | cities=4, links=2; W A B C; W A 2; B C 3 | Spanning tree does not exist and network is disconnected | Spanning tree does not exist and network is disconnected |
 | 3 | Test 3 (Edge case – single location) | cities=1, links=0; Cairo | Selected MST edges: None; Total cost: 0 | Selected MST edges: None; Total cost: 0 |
 
 ### Minimum Spanning Tree (MST) vs Shortest Path Tree(SPT):
