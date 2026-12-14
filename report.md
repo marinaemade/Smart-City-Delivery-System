@@ -31,6 +31,10 @@ Edges: show connection between 2 locations(vertices)
 Weight: shows cost to build connection
 Solution: use min spanning tree to connect all vertices using v-1 edges
 
+### Algorithm Choice:
+Kruskal’s algorithm is a greedy algorithm used to find min spanning tree (min cost connections), selects cheapest available edge that doesn’t make a cycle 
+It is good for this problem because it chooses connections based on costs and uses disjoint sets to prevent cycle 
+
 ### Algorithm Explanation:
 Steps:
 1.	It reads all locations and candidate connections 
@@ -42,10 +46,6 @@ Steps:
   -	If belong to same set won’t add it to min spanning tree as it will create cycle
 6.	It stops when # of selected edges = v-1 and calculates total cost
 If # of selected edges not equal v-1 then network is disconnected and no min spanning tree
-
-### Algorithm Choice:
-Kruskal’s algorithm is a greedy algorithm used to find min spanning tree (min cost connections), selects cheapest available edge that doesn’t make a cycle 
-It is good for this problem because it chooses connections based on costs and uses disjoint sets to prevent cycle 
 
 ### Time Complexity:
 •	Finding each location index = O(VE)
