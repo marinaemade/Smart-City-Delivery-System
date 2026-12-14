@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <algorithm>
+#include "../include/knapsack(Vechicle_loading).h"
 using namespace std;
 
 void Vechicle_Loading_knapsackModule() {
