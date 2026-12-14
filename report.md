@@ -75,13 +75,45 @@ They both avoid cycles
 ### Space Complexity
 ### Test Results
 
+
 ## 6. Vehicle Loading - 0/1 Knapsack
 
 ### Problem Representation
-### Algorithm Explanation
+A delivery truck has a limited weight capacity W. There are n available orders, and each order i has a positive integer weight w[i] and a non-negative integer profit p[i]. An order must be loaded completely or not at all (0/1 choice). The goal is to choose a subset of orders whose total weight does not exceed W and whose total profit is maximum.
+
+The input is stored in three arrays (order ID, weight, profit), and the solution is represented by a 2D dynamic programming table `dp` of size (n+1) x (W+1), where `dp[i][w]` is the maximum profit achievable using only the first i orders with a truck capacity of w.
+
 ### Algorithm Choice
+We used **0/1 Knapsack with Dynamic Programming**. Each order is either taken or skipped, and the best decision for the first i orders depends only on the best results for the first i-1 orders, so the problem has optimal substructure and overlapping subproblems, which makes DP suitable.
+
+A greedy strategy that selects orders by the highest profit-to-weight ratio is not always optimal, because orders cannot be split. Example: capacity = 5, orders A (w=3, p=5), B (w=2, p=3), C (w=4, p=7). Greedy picks C first (ratio 1.75), leaving capacity 1 unused, so the profit is 7. DP finds A + B with total weight 5 and profit 8.
+
+### Algorithm Explanation
+1. Create the table `dp` and set `dp[0][w] = 0` and `dp[i][0] = 0` (no orders or no capacity gives zero profit).
+2. For each order i from 1 to n and each capacity w from 0 to W:
+   - Skip the order: `dp[i][w] = dp[i-1][w]`
+   - If `w[i] <= w`, also try taking it: `dp[i-1][w - w[i]] + p[i]`
+   - Keep the larger of the two values.
+3. The maximum profit is `dp[n][W]`.
+4. **Backtracking:** start from `i = n, w = W` and move upward. If `dp[i][w] != dp[i-1][w]`, order i was selected: add it to the answer and reduce w by its weight. Otherwise it was not selected. The selected orders are then reversed to print them in the original input order, and their weights are summed.
+
+The program also validates the input (n >= 0, W >= 0, weight > 0, profit >= 0) and prints "None" when no order fits.
+
 ### Time Complexity
+O(n x W): the table has (n+1)(W+1) cells and each cell is computed in constant time. Backtracking costs O(n).
+
 ### Space Complexity
+O(n x W) for the DP table. The table is kept in full (instead of a single row) because it is needed to reconstruct the selected orders.
+
 ### Test Results
+
+| # | Type | Input | Expected Output | Actual Output |
+|---|------|-------|-----------------|---------------|
+| 1 | Test 1 | n=3, W=5; A 3 5; B 2 3; C 4 7 | Selected: A B, Weight: 5, Profit: 8 | Selected: A B, Weight: 5, Profit: 8 |
+| 2 | Test 2 (Edge case (no order fits)) | n=2, W=2; A 3 9; B 4 10 | Selected: None, Weight: 0, Profit: 0 | Selected: None, Weight: 0, Profit: 0 |
+| 3 | Test 3 | n=4, W=10; A 5 10; B 4 40; C 6 30; D 3 50 | Selected: B D, Weight: 7, Profit: 90 | Selected: B D, Weight: 7, Profit: 90 |
+| 4 |  Test 4 (Edge case (no orders)) | n=0, W=5 | Selected: None, Weight: 0, Profit: 0 | Selected: None, Weight: 0, Profit: 0 |
+| 5 |Test 5 (Edge case (all orders fit exactly)) | n=3, W=6; A 2 3; B 2 3; C 2 3 | Selected: A B C, Weight: 6, Profit: 9 | Selected: A B C, Weight: 6, Profit: 9 |
+
 
 ## 7. Conclusion
