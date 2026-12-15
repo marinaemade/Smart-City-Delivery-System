@@ -23,10 +23,116 @@ Actual Output:
 
 Member 2: Floyd-Warshall
 -----------------------
-Test Case 1:
+Floyd-Warshall (all-pairs shortest paths)
+test 1: sample1 normal case
 Input:
-Expected Output:
-Actual Output:
+Enter number of locations and number of roads : 4 5
+Enter 4location names : W A B C
+Enter 5roads(from to cost), one per line :
+W A 2
+W B 6
+A B 1
+A C 7
+B C 3
+Expected output:
+    W  A  B  C
+W   0  2  3  6
+A   2  0  1  4
+B   3  1  0  3
+C   6  4  3  0
+Actual output:
+
+Floyd Warshall Matrix
+         W    A    B    C
+    W    0    2    3    6
+    A    2    0    1    4
+    B    3    1    0    3
+    C    6    4    3    0
+
+ test case 2 : unreachable destination, counts as an edge case
+ input:
+Enter number of locations and number of roads : 3 1
+Enter 3location names : W A B
+Enter 1roads(from to cost), one per line :
+W A 4
+Expected output:
+     W    A    B
+W    0    4  INF
+A    4    0  INF
+B  INF  INF    0
+Actual output:
+
+Floyd Warshall Matrix
+         W    A    B
+    W    0    4  INF
+    A    4    0  INF
+    B  INF  INF    0
+
+ test case 3: a longer-looking route wins
+ input:
+Enter number of locations and number of roads : 5 6
+Enter 5location names : S A B C D
+Enter 6roads(from to cost), one per line :
+S A 10
+S B 3
+B A 4
+A C 2
+B C 8
+C D 7
+Expected output:
+     S   A   B   C   D
+S    0   7   3   9  16
+A    7   0   4   2   9
+B    3   4   0   6  13
+C    9   2   6   0   7
+D   16   9  13   7   0
+Actual output:
+
+Floyd Warshall Matrix
+         S    A    B    C    D
+    S    0    7    3    9   16
+    A    7    0    4    2    9
+    B    3    4    0    6   13
+    C    9    2    6    0    7
+    D   16    9   13    7    0
+
+ test case 4:Edge case, single location and no roads
+ input:
+Enter number of locations and number of roads : 1 0
+Enter 1location names : W
+Enter 0roads(from to cost), one per line :
+Expected output:
+   W
+W  0
+Actual output:
+
+Floyd Warshall Matrix
+         W
+    W    0
+
+ test case 5 : Edge case, duplicate roads
+ input:
+Enter number of locations and number of roads : 3 3
+Enter 3location names : A B C
+Enter 3roads(from to cost), one per line :
+A B 5
+A B 2
+B C 4
+Expected output:
+   A  B  C
+A  0  2  6
+B  2  0  4
+C  6  4  0
+Actual output:
+
+Floyd Warshall Matrix
+         A    B    C
+    A    0    2    6
+    B    2    0    4
+    C    6    4    0
+
+
+Result : All tests passed
 
 
 Member 3: MST

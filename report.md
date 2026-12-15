@@ -16,11 +16,159 @@ Brief description of the project and its purpose.
 ## 3. Shortest Path - Floyd-Warshall
 
 ### Problem Representation
+The city is an undirected weighted graph. Locations are vertices and roads are edges whose weight is the travel cost (non-negative).
+The graph is stored as an n x n adjacency matrix dist (vector<vector<int>>), where dist[i][j] is the cost of the cheapest known route from location i to location j.
+Initial values: dist[i][i] = 0, every road sets dist[u][v] = dist[v][u] = cost (if a road is repeated, the smaller cost is kept), and every other cell is INF (1,000,000,000), meaning "no route known".
+A map<string,int> converts location names to matrix indices.
+Input: number of locations and roads, the location names, then one road per line (from to cost). The program rejects invalid input (n <= 0, duplicate names, unknown location, negative cost).
+
 ### Algorithm Explanation
+FloydWarshall is a dynamic programming algorithm that finds the shortest path between every pair of locations.
+For each location k (taken as a possible intermediate stop), and for every pair (i, j), it checks whether going through k is cheaper: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
+After the loop has used every location as an intermediate stop, dist[i][j] holds the cheapest cost from i to j.
+The loop over k must be the outermost loop, because the matrix after step k must already contain all shortest paths that use only the first k locations as intermediate stops.
+INF handling: if dist[i][k] or dist[k][j] is INF, the update is skipped. This avoids integer overflow (INF + INF) and prevents fake distances. A pair that stays INF at the end is unreachable and is printed as INF.
+The result is printed as a matrix with location names as row and column headers.
+
 ### Algorithm Choice
+The module needs the distances between all pairs of locations, and Floyd–Warshall produces them all in a single run.
+It is simple to implement with a matrix and handles unreachable pairs naturally.
+When to use which algorithm:
+Dijkstra is better for a single source (for example one warehouse) and for sparse graphs, with time about O((V + E) log V).
+FloydWarshall is better when all pairs are needed, or when the graph is small or dense, since one run answers every query afterwards.
+Both require non-negative costs in this assignment, which the input validation enforces.
+
 ### Time Complexity
+Reading the input and building the matrix: O(V² + E).
+Main triple loop: O(V³) in the best, average, and worst case, since it always runs three nested loops over V locations. The skip on INF only saves some work in practice.
+Printing the matrix: O(V²).
+Overall: O(V³).
+
 ### Space Complexity
+The n x n distance matrix takes O(V²).
+The name map and the road list add O(V + E).
+Overall: O(V²) (the matrix dominates).
+
 ### Test Results
+Test 1: Sample 1 from the assignment (normal case)
+
+Input:
+4 5
+W A B C
+W A 2
+W B 6
+A B 1
+A C 7
+B C 3
+
+Expected output:
+    W  A  B  C
+W   0  2  3  6
+A   2  0  1  4
+B   3  1  0  3
+C   6  4  3  0
+
+Actual output:
+         W    A    B    C
+    W    0    2    3    6
+    A    2    0    1    4
+    B    3    1    0    3
+    C    6    4    3    0
+
+Result: PASS
+
+Test 2: Sample 2 from the assignment (edge case: unreachable location)
+
+Input:
+3 1
+W A B
+W A 4
+
+Expected output:
+     W    A    B
+W    0    4  INF
+A    4    0  INF
+B  INF  INF    0
+
+Actual output:
+         W    A    B
+    W    0    4  INF
+    A    4    0  INF
+    B  INF  INF    0
+
+Result: PASS
+
+Test 3: Original test (a longer-looking route is cheaper)
+
+Input:
+5 6
+S A B C D
+S A 10
+S B 3
+B A 4
+A C 2
+B C 8
+C D 7
+
+Expected output:
+     S   A   B   C   D
+S    0   7   3   9  16
+A    7   0   4   2   9
+B    3   4   0   6  13
+C    9   2   6   0   7
+D   16   9  13   7   0
+
+Actual output:
+         S    A    B    C    D
+    S    0    7    3    9   16
+    A    7    0    4    2    9
+    B    3    4    0    6   13
+    C    9    2    6    0    7
+    D   16    9   13    7    0
+
+Result: PASS
+Note: S to A costs 7 through B, not the direct road cost of 10.
+
+Test 4: Edge case, single location and no roads
+
+Input:
+1 0
+W
+
+Expected output:
+   W
+W  0
+
+Actual output:
+         W
+    W    0
+
+Result: PASS
+
+Test 5: Edge case, duplicate roads (the smaller cost is kept)
+
+Input:
+3 3
+A B C
+A B 5
+A B 2
+B C 4
+
+Expected output:
+   A  B  C
+A  0  2  6
+B  2  0  4
+C  6  4  0
+
+Actual output:
+         A    B    C
+    A    0    2    6
+    B    2    0    4
+    C    6    4    0
+
+Result: PASS
+
+Only the spacing differs between expected and actual output, and the values are identical.
 
 ## 4. Minimum-Cost Infrastructure
 

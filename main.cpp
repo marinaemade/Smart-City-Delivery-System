@@ -19,10 +19,10 @@ int main() {
 
         switch (choice) {
             case 1:
-                // Call Dijkstra
+                // Call Dijkst
                 break;
             case 2:
-                // Call Floyd-Warshall
+                runfloydwarshallModule();
                 break;
             case 3:
                  minSpanTree();
