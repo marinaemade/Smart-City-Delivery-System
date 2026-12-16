@@ -65,7 +65,4 @@ void Vechicle_Loading_knapsackModule() {
     cout << "\nMaximum profit: " << dp[n][W] << "\n";
 }
 
-int main() {
-    Vechicle_Loading_knapsackModule();
-    return 0;
-}
+

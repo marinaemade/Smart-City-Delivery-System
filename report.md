@@ -6,12 +6,105 @@ Brief description of the project and its purpose.
 
 ## 2. Shortest Path - Dijkstra
 
-### Problem Representation
-### Algorithm Explanation
-### Algorithm Choice
-### Time Complexity
-### Space Complexity
-### Test Results
+### 2.1 Problem Representation
+
+The city is represented as an undirected weighted graph G = (V, E).
+
+- **Vertices (V):** Represent city locations and warehouses.
+- **Edges (E):** Represent roads connecting two locations.
+- **Weights:** Represent the non-negative travel cost of each road.
+
+The graph is implemented using an adjacency list (`vector<vector<Edge>>`), where each location stores its neighboring locations and the corresponding road costs.
+
+Location names are stored in a vector, and each location is assigned an integer index.
+
+The algorithm uses:
+- `dist`: Stores the shortest known distance from the selected warehouse to every location.
+- `parent`: Stores the previous location in the shortest path, allowing path reconstruction.
+- `priority_queue`: Selects the location with the smallest known distance.
+- `INF`: Represents an unreachable location.
+
+### 2.2 Algorithm Explanation
+
+Dijkstra's algorithm finds the shortest paths from one selected source location to all other reachable locations in a graph with non-negative edge weights.
+
+The algorithm works as follows:
+
+1. Initialize all distances to infinity (`INF`), except the source warehouse, whose distance is set to zero.
+2. Insert the source location into a min-priority queue.
+3. Extract the location with the smallest known distance.
+4. Explore all its neighboring locations.
+5. Calculate the new possible distance to each neighbor.
+6. If a shorter distance is found, update its distance and store the current location in the `parent` array.
+7. Insert the updated distance into the priority queue.
+8. Repeat until the priority queue becomes empty.
+9. Reconstruct the shortest path by following the parent array backwards from the destination to the source, then reverse the path.
+10. If the destination distance remains INF, display that no path exists.
+
+### 2.3 Algorithm Choice
+
+Dijkstra's algorithm was selected because the assignment requires finding the cheapest route from one selected warehouse to other locations.
+
+It is suitable because all road costs are non-negative, which is a requirement for Dijkstra's algorithm.
+
+A min-priority queue improves efficiency by always processing the location with the smallest known distance.
+
+Unlike Floyd-Warshall, which calculates shortest paths between all pairs of locations, Dijkstra focuses on one source location and is more suitable for single-source queries, especially in sparse graphs.
+
+### 2.4 Implementation
+
+The implementation is divided into the following components:
+
+| Component | Responsibility |
+|---|---|
+| `Edge` structure | Stores a neighboring location and its road cost. |
+| `Node` | Represents a distance and location index in the priority queue. |
+| `runDijkstra()` | Reads input, constructs the graph, executes Dijkstra's algorithm and displays results. |
+| `dist` vector | Stores shortest distances from the source. |
+| `parent` vector | Stores previous locations for path reconstruction. |
+| Min-priority queue | Processes locations in increasing order of distance. |
+
+### 2.5 Complexity Analysis
+
+**Time Complexity: O((V + E) log V)**
+
+The adjacency list allows efficient access to neighboring locations.
+
+The priority queue processes distance updates efficiently. Each edge is examined during graph exploration, and priority queue operations take logarithmic time.
+
+Graph construction in the current implementation also performs a linear search through location names for each road, requiring O(VE) time. Therefore, including this input-processing step, the overall time complexity is:
+
+O(VE + (V + E) log V)
+
+**Space Complexity: O(V + E)**
+
+- The adjacency list requires O(V + E) space.
+- The distance vector requires O(V).
+- The parent vector requires O(V).
+- The priority queue requires O(E) space in the worst case.
+- The reconstructed path requires O(V).
+
+Therefore, the overall space complexity is O(V + E).
+
+### 2.6 Testing and Results
+
+The module was tested using three test cases:
+
+| Test case | Scenario | Expected result | Status |
+|---|---|---|---|
+| 1 | Official sample | Shortest path W → A → B → C, total cost 6 | PASS |
+| 2 | Unreachable destination | B has distance INF and no path exists | PASS |
+| 3 | Single location with no roads | Distance 0, path W, total cost 0 | PASS |
+
+All three test cases produce the expected algorithm results.
+
+Detailed inputs and outputs are provided in `tests/test_cases.txt`.
+
+### 2.7 Conclusion
+
+The Dijkstra module successfully calculates the shortest distances from a selected warehouse to all reachable locations and reconstructs the shortest path to a selected destination.
+
+It also handles unreachable locations and single-location graphs. Using an adjacency list and a min-priority queue provides an efficient solution for graphs with non-negative edge weights.
 
 ## 3. Shortest Path - Floyd-Warshall
 
@@ -219,12 +312,97 @@ They both avoid cycles
 
 ## 5. Task Scheduling
 
-### Problem Representation
-### Algorithm Explanation
-### Algorithm Choice
-### Time Complexity
-### Space Complexity
-### Test Results
+### 5.1 Problem Description
+
+The Task Scheduling module determines a valid execution order for delivery tasks based on their dependencies.
+
+Each task must be completed before any task that depends on it. If a circular dependency exists, the system reports that no valid execution order is possible.
+
+### 5.2 Graph Representation
+
+The problem is represented as a directed graph G = (V, E), where:
+
+- **V:** Represents the delivery tasks.
+- **E:** Represents the dependencies between tasks.
+- A directed edge U → V indicates that task U must be completed before task V.
+
+The graph is implemented using an adjacency list.
+
+An indegree vector stores the number of prerequisites for each task, while an unordered map associates task names with integer indices.
+
+### 5.3 Algorithm Selection
+
+Kahn's algorithm was selected to perform topological sorting because it efficiently determines a valid execution order and detects circular dependencies.
+
+It is suitable because the delivery tasks must follow dependency constraints, and a valid execution order exists only when the dependency graph is acyclic (DAG).
+
+### 5.4 Algorithm Explanation
+
+The algorithm performs the following steps:
+
+1. Calculate the indegree of every vertex.
+2. Insert all vertices with zero indegree into a queue.
+3. Remove a vertex from the queue and add it to the execution order.
+4. Decrease the indegree of its adjacent vertices.
+5. Insert any vertex whose indegree becomes zero into the queue.
+6. Repeat until the queue becomes empty.
+7. If the number of processed vertices is smaller than the total number of vertices, a cycle exists.
+
+### 5.5 Implementation
+
+The module is divided into three functions:
+
+| Function | Responsibility |
+|---|---|
+| `runTaskScheduling()` | Reads and validates input, constructs the graph and calls the algorithm. |
+| `topologicalSort()` | Implements Kahn's algorithm and returns the execution order. |
+| `displayResult()` | Detects incomplete ordering and displays the result or cycle warning. |
+
+### 5.6 Complexity Analysis
+
+**Time Complexity: O(V + E)**
+
+Each vertex is inserted into and removed from the queue at most once, and each directed edge is processed once.
+
+Graph construction also requires O(V + E) expected time, assuming average constant-time hash map operations and bounded-length task names.
+
+**Space Complexity: O(V + E)**
+
+- The adjacency list requires O(V + E) space.
+- The task vector, indegree vector, hash map, queue and execution order require O(V) additional space.
+
+Kahn's algorithm itself requires O(V) auxiliary space, excluding the graph representation.
+
+### 5.7 Testing and Results
+
+The module was tested independently using automated PowerShell scripts.
+
+| Test scenario | Expected result | Actual result | Status |
+|---|---|---|---|
+| Official valid graph | Confirm → Pack → Prepare → Load → Deliver | Matches expected | PASS |
+| Official cyclic graph | Cycle detected | Matches expected | PASS |
+| Independent tasks | A → B → C → D | Matches expected | PASS |
+| Single task | Confirm | Matches expected | PASS |
+| Partial cycle | Cycle detected | Matches expected | PASS |
+| Original delivery scenario | Valid dependency-respecting order | Matches expected | PASS |
+| Invalid input | Appropriate error message | Matches expected | PASS |
+| Repeated execution | Successful recovery under tested conditions | Matches expected | PASS |
+
+A total of 20 automated test cases were executed, including 14 single-execution tests and six repeated-execution tests.
+
+- Passed: 20
+- Failed: 0
+- Success rate: 100%
+
+Detailed test inputs and expected results are provided in the module's test documentation.
+
+### 5.8 Conclusion
+
+The Task Scheduling module successfully determines valid task execution orders, detects circular dependencies and handles the tested invalid input scenarios.
+
+Kahn's algorithm provides an efficient solution with linear time complexity in the number of vertices and edges.
+
+Integration testing with the complete Smart City Delivery System remains pending.
 
 
 ## 6. Vehicle Loading - 0/1 Knapsack
