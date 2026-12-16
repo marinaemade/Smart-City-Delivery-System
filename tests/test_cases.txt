@@ -4,21 +4,97 @@ TEST CASES
 ================================
 
 Member 1: Dijkstra
-------------------
-Test Case 1:
-Input:
-Expected Output:
-Actual Output:
+================================
+SMART CITY DELIVERY SYSTEM
+TEST CASES
+================================
 
-Test Case 2:
-Input:
-Expected Output:
-Actual Output:
+Test Case 1: Official Sample (Normal Case)
 
-Test Case 3:
 Input:
+```text
+4 5
+W A B C
+W A 2
+W B 6
+A B 1
+A C 7
+B C 3
+W C
+```
+
 Expected Output:
+```text
+Dijkstra from W:
+W: 0 A: 2 B: 3 C: 6
+Path to C: W -> A -> B -> C
+Total cost: 6
+```
+
 Actual Output:
+```text
+Dijkstra from W:
+W: 0 A: 2 B: 3 C: 6
+Path to C: W -> A -> B -> C
+Total cost: 6
+```
+
+Result: PASS
+
+
+Test Case 2: Unreachable Destination (Edge Case)
+
+Input:
+```text
+3 1
+W A B
+W A 4
+W B
+```
+
+Expected Output:
+```text
+Dijkstra from W:
+W: 0 A: 4 B: INF
+Path to B: No path
+```
+
+Actual Output:
+```text
+Dijkstra from W:
+W: 0 A: 4 B: INF
+Path to B: No path
+```
+
+Result: PASS
+
+
+Test Case 3: Single Location and No Roads (Edge Case)
+
+Input:
+```text
+1 0
+W
+W W
+```
+
+Expected Output:
+```text
+Dijkstra from W:
+W: 0
+Path to W: W
+Total cost: 0
+```
+
+Actual Output:
+```text
+Dijkstra from W:
+W: 0
+Path to W: W
+Total cost: 0
+```
+
+Result: PASS
 
 
 Member 2: Floyd-Warshall

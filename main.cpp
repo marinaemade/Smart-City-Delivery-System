@@ -1,4 +1,9 @@
 #include <iostream>
+#include "include/dijkstra.h"
+#include "include/MST.h"
+#include "include/knapsack.h"
+#include "include/floyd_warshall.h"
+#include "include/task_scheduling.h"
 
 using namespace std;
 
@@ -19,19 +24,19 @@ int main() {
 
         switch (choice) {
             case 1:
-                // Call Dijkst
+                runDijkstra();
                 break;
             case 2:
                 runfloydwarshallModule();
                 break;
             case 3:
-                 minSpanTree();
+                minSpanTree();
                 break;
             case 4:
-                // Call Task Scheduling
+                runTaskScheduling();
                 break;
             case 5:
-                // Call Knapsack
+                Vechicle_Loading_knapsackModule();
                 break;
             case 0:
                 cout << "Exiting...\n";
