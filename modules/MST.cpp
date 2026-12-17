@@ -2,142 +2,134 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <limits>
 #include "../include/MST.h"
 
 using namespace std;
 
-struct Edge{
+namespace {
+
+struct Edge {
     int u, v, weight;
 };
 
-//to manage connected groups
-vector<int> parent;
-vector<int> ranking;
+vector<int> parent_;
+vector<int> rank_;
 
-//find which set location is belonging to
-int find(int x){
-    if(parent[x]!=x)
-      parent[x]=find(parent[x]);
-    return parent[x];
+int findSet(int x) {
+    if (parent_[x] != x)
+        parent_[x] = findSet(parent_[x]);
+    return parent_[x];
 }
 
-//combine 2 sets by ranking to keep tree balanced
-void Union(int x, int y){
-    int rootx= find(x);
-    int rooty= find(y);
-
-    if(rootx==rooty){
-        return;
-    }
-    if(ranking[rootx]< ranking[rooty]){
-        parent[rootx]= rooty;
-    }
-    else if(ranking[rootx]> ranking[rooty]){
-        parent[rooty]= rootx;
-    }
-    else{
-        parent[rooty]= rootx;
-        ranking[rootx]++;
-    }
+void unionSets(int x, int y) {
+    int rx = findSet(x), ry = findSet(y);
+    if (rx == ry) return;
+    if (rank_[rx] < rank_[ry])      parent_[rx] = ry;
+    else if (rank_[rx] > rank_[ry]) parent_[ry] = rx;
+    else { parent_[ry] = rx; rank_[rx]++; }
 }
 
-//searches using name and gets index of location
-int getLocIndex(vector<string>& locations, string name, int num){
-    for(int i=0; i<num; i++){
-        if(locations[i]==name)
-            return i;
-    }
-    //if no location with name entered output is -1
+int getLocIndex(const vector<string>& locations, const string& name) {
+    for (size_t i = 0; i < locations.size(); i++)
+        if (locations[i] == name) return (int)i;
     return -1;
 }
 
-//comparing using weight of edge(cost)
-bool compEdges(Edge from, Edge to){
-    return from.weight<to.weight;
+bool compEdges(const Edge& a, const Edge& b) {
+    return a.weight < b.weight;
 }
 
-void minSpanTree(){
+void discardLine() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+} // namespace
+
+void minSpanTree() {
     int numLocations, candidateLinks;
-    cout<<"number of locations and candidate links\n";
-    cin>>numLocations>>candidateLinks;
+    cout << "Enter number of locations and candidate links: ";
+    cin >> numLocations >> candidateLinks;
 
-    if(!cin || numLocations<=0|| candidateLinks<0){
-        cout<<"invalid";
+    if (!cin || numLocations <= 0 || candidateLinks < 0) {
+        discardLine();
+        cout << "Invalid input.\n";
         return;
     }
+
     vector<string> locations(numLocations);
-    cout<<"location names: \n";
-    for(int i=0; i<numLocations; i++){
-        cin>>locations[i];
-        if(!cin){
-            cout<<"invalid location";
+    bool bad = false;
+    string errorMsg;
+    cout << "Enter location names: ";
+    for (int i = 0; i < numLocations; i++) {
+        cin >> locations[i];
+        if (!cin) {
+            discardLine();
+            cout << "Invalid location.\n";
             return;
         }
-        for(int j=0; j<i; j++){
-            if(locations[i]==locations[j]){
-                cout<<"duplicated";
-                return;
+        for (int j = 0; j < i; j++)
+            if (locations[i] == locations[j] && !bad) {
+                bad = true;
+                errorMsg = "Duplicate location names.";
             }
-        }
     }
-    //storing edges
-    vector<Edge> AllEdges;
-    cout<<"enter link\n";
-    for(int i=0; i<candidateLinks; i++){
-        string from,to;
+
+    vector<Edge> edges;
+    cout << "Enter links (from to cost), one per line:\n";
+    for (int i = 0; i < candidateLinks; i++) {
+        string from, to;
         int cost;
-        cin>>from>>to>>cost;
-        if(!cin){
-            cout<<"invalid input";
+        cin >> from >> to >> cost;
+        if (!cin) {
+            discardLine();
+            cout << "Invalid link input.\n";
             return;
         }
-
-        //change name to corresponding index
-        int u= getLocIndex(locations, from, numLocations);
-        int v= getLocIndex(locations, to, numLocations);
-        if(u==-1||v==-1){
-            cout<<"unknown location";
-            return;
+        int u = getLocIndex(locations, from);
+        int v = getLocIndex(locations, to);
+        if (u == -1 || v == -1) {
+            if (!bad) {
+                bad = true;
+                errorMsg = "Unknown location in link.";
+            }
+            continue;
         }
-        Edge e;
-        e.u=u;
-        e.v=v;
-        e.weight=cost;
-        AllEdges.push_back(e);
+        edges.push_back({u, v, cost});
     }
-    sort(AllEdges.begin(),AllEdges.end(),compEdges);
-    //every location has a set
-    parent.resize(numLocations);
-    ranking.resize(numLocations,0);
 
-    for (int i=0; i<numLocations; i++){
-        parent[i]=i;
-        ranking[i]=0;
-    }
-    //store selected MST edge and calculate total
-    vector<Edge>MST;
-    int totalcost=0;
-    for(int i=0; i<candidateLinks; i++){
-        int u=AllEdges[i].u;
-        int v=AllEdges[i].v;
-        if(find(u)!=find(v)){
-            MST.push_back(AllEdges[i]);
-            totalcost+=AllEdges[i].weight;
-            Union(u,v);
-        }
-        //v-1 edges
-        if(MST.size()==numLocations-1)
-            break;
-    }
-    //check if all can be connected
-    if(MST.size()!=numLocations-1){
-        cout<<"spanning tree does not exist and network is disconnected";
+    if (bad) {
+        cout << errorMsg << "\n";
         return;
     }
-    cout<<"selected mst edges: ";
-    for(int i=0; i<MST.size(); i++){
-        cout<<locations[MST[i].u]<<"- "<<locations[MST[i].v]<<": "
-        <<MST[i].weight<<endl;
+
+    sort(edges.begin(), edges.end(), compEdges);
+
+    parent_.assign(numLocations, 0);
+    rank_.assign(numLocations, 0);
+    for (int i = 0; i < numLocations; i++) parent_[i] = i;
+
+    vector<Edge> mst;
+    long long totalCost = 0;
+    for (size_t i = 0; i < edges.size(); i++) {
+        if (findSet(edges[i].u) != findSet(edges[i].v)) {
+            mst.push_back(edges[i]);
+            totalCost += edges[i].weight;
+            unionSets(edges[i].u, edges[i].v);
+        }
+        if ((int)mst.size() == numLocations - 1) break;
     }
-    cout<<"total cost: "<<totalcost;
+
+    if ((int)mst.size() != numLocations - 1) {
+        cout << "No spanning tree exists.\n";
+        cout << "The network is disconnected.\n";
+        return;
+    }
+
+    cout << "Selected MST edges:\n";
+    for (size_t i = 0; i < mst.size(); i++)
+        cout << locations[mst[i].u] << " - " << locations[mst[i].v]
+             << " : " << mst[i].weight << "\n";
+    cout << "Total installation cost: " << totalCost << "\n";
 }
