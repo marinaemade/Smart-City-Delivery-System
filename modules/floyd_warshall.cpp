@@ -1,4 +1,4 @@
-#include "floyd_warshall.h"
+#include "../include/floyd_warshall.h"
 #include <iostream>
 #include <map>
 #include <algorithm>
@@ -46,7 +46,7 @@ vector<vector<int>> floydwarshall(const vector<string>& names, vector<Road>& roa
 	return dist;
 }
 
-void printMatrix(const const vector<string>& names, const vector<vector<int>>& dist) {
+void printMatrix(const vector<string>& names, const vector<vector<int>>& dist) {
 	int n = names.size();
 	size_t w = 3;
 	for (const string& s : names)

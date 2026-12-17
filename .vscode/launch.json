@@ -5,11 +5,12 @@
       "name": "C/C++ Runner: Debug Session",
       "type": "cppdbg",
       "request": "launch",
+      "preLaunchTask": "Build Smart City project",
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
       "cwd": "c:/uni/Algo Project",
-      "program": "c:/uni/Algo Project/build/Debug/outDebug",
+      "program": "${workspaceFolder}/output/main.exe",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
